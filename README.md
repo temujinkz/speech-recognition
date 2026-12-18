@@ -1,9 +1,11 @@
 # Speech Emotion Recognition
 
-This repository contains our work on Speech emotion recognition using emodb dataset. This dataset is available here [Emo-db](http://www.emodb.bilderbar.info/download/)
+Classifies the emotion in a speech clip (angry, happy, neutral, sad) from audio features, comparing classic ML models (SVM, Random Forest, MLP) with deep learning models (CNN, LSTM). Trained on the Berlin [Emo-DB](http://www.emodb.bilderbar.info/download/) dataset; a subset of its WAV files is included in `dataset/`.
+
+> Based on [harry-7/speech-emotion-recognition](https://github.com/harry-7/speech-emotion-recognition) by Hemanth Kumar Veeranki (MIT, see `LICENSE`).
 
 ### Prerequisites
-Linux (preferable Ubuntu LTS). Python2.x 
+Linux or macOS, Python 3.
 
 ### Installing dependencies
 *Note*: You can skip this step, if you are installing the packages. 
@@ -24,7 +26,7 @@ If you prefer to accelerate keras training on GPU's you can install `tensorflow-
 
 ### Directory Structure
 - `speechemotionrecognition/` - Package folder which contains all the code files corresponding to package
-- `dataset/` - Contains the speech files in wav formatted seperated into 7 folders which are the corresponding labels of those files
+- `dataset/` - Contains the speech files in WAV format, separated into one folder per label (Angry, Happy, Neutral, Sad) which are the corresponding labels of those files
 - `models/` - Contains the saved models which obtained best accuracy on test data.
 - `examples/` - Contains examples on how to use the package
 
@@ -43,16 +45,9 @@ Have a look at `examples/` directory. `ml_example.py` has examples using ML mode
 `cnn_example.py`  and `lstm_example.py` has examples using cnn and lstm models. 
 
 ### Documentation
-Code documentation can be found [here](https://harry-7.github.io/speech-emotion-recognition/html/main.html)
+API docs are generated with Sphinx into `docs/html/` (open `docs/html/index.html`).
 
 ### Installation
 
 A `setup.py` file is provided in the repository. You can run `sudo python3 setup.py install` to install it at system level.
-If you don't have privileges to do so, you can install it at user level by running `python3 setup.py install --user`.  
-
-### Contributing to the repository.
-* If you find any problem with the code, please feel free to open an issue.
-* Found something you can improve, please send me a pull request with your changes.
-I will be more than happy to review and approve them.
-
-**Note**: If you find this code useful, please leave a star :)
+If you don't have privileges to do so, you can install it at user level by running `python3 setup.py install --user`.
