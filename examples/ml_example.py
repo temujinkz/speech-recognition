@@ -2,7 +2,7 @@
 This example demonstrates how to use `NN` model ( any ML model in general) from
 `speechemotionrecognition` package
 """
-from common import extract_data
+from common import _CLASS_LABELS, extract_data
 from speechemotionrecognition.mlmodel import NN
 from speechemotionrecognition.utilities import get_feature_vector_from_mfcc
 
@@ -15,9 +15,10 @@ def ml_example():
     model.train(x_train, y_train)
     model.evaluate(x_test, y_test)
     filename = '../dataset/Sad/09b03Ta.wav'
-    print('prediction', model.predict_one(
-        get_feature_vector_from_mfcc(filename, flatten=to_flatten)),
-          'Actual 3')
+    predicted = int(model.predict_one(
+        get_feature_vector_from_mfcc(filename, flatten=to_flatten))[0])
+    print('Sample %s -> predicted %s (actual Sad)'
+          % (filename.split('/')[-1], _CLASS_LABELS[predicted]))
 
 
 if __name__ == "__main__":

@@ -26,8 +26,8 @@ class MLModel(Model):
     def load_model(self, to_load: str):
         try:
             self.model = pickle.load(open(self.save_path, "rb"))
-        except:
-            sys.stderr.write("Invalid saved file provided")
+        except Exception:
+            sys.stderr.write("Invalid saved file provided\n")
             sys.exit(-1)
 
     def train(self, x_train, y_train, x_val=None, y_val=None):
@@ -74,5 +74,5 @@ class NN(MLModel):
     def __init__(self, **params):
         params['name'] = 'Neural Network'
         super(NN, self).__init__(**params)
-        self.model = MLPClassifier(activation='logistic', verbose=True,
+        self.model = MLPClassifier(activation='logistic', verbose=False,
                                    hidden_layer_sizes=(512,), batch_size=32)

@@ -51,8 +51,8 @@ class DNN(Model):
         """
         try:
             self.model.load_weights(to_load)
-        except:
-            sys.stderr.write("Invalid saved file provided")
+        except Exception:
+            sys.stderr.write("Invalid saved file provided\n")
             sys.exit(-1)
 
     def save_model(self):

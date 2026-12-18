@@ -8,6 +8,7 @@ files as training samples.
 """
 import os
 import sys
+import warnings
 from typing import Tuple
 
 import numpy as np
@@ -30,7 +31,10 @@ def get_feature_vector_from_mfcc(file_path: str, flatten: bool,
     Returns:
         numpy.ndarray: feature vector of the wav file made from mfcc.
     """
-    fs, signal = wav.read(file_path)
+    with warnings.catch_warnings():
+        # Emo-DB files carry extra RIFF chunks; scipy warns but reads them fine.
+        warnings.simplefilter('ignore', wav.WavFileWarning)
+        fs, signal = wav.read(file_path)
     s_len = len(signal)
     # pad the signals to have same size if lesser than required
     # else slice them
@@ -75,22 +79,15 @@ def get_data(data_path: str, flatten: bool = True, mfcc_len: int = 39,
     """
     data = []
     labels = []
-    names = []
-    cur_dir = os.getcwd()
-    sys.stderr.write('curdir: %s\n' % cur_dir)
-    os.chdir(data_path)
     for i, directory in enumerate(class_labels):
-        sys.stderr.write("started reading folder %s\n" % directory)
-        os.chdir(directory)
-        for filename in os.listdir('.'):
-            filepath = os.getcwd() + '/' + filename
-            feature_vector = get_feature_vector_from_mfcc(file_path=filepath,
-                                                          mfcc_len=mfcc_len,
-                                                          flatten=flatten)
+        folder = os.path.join(data_path, directory)
+        files = sorted(f for f in os.listdir(folder) if f.lower().endswith('.wav'))
+        for filename in files:
+            feature_vector = get_feature_vector_from_mfcc(
+                file_path=os.path.join(folder, filename),
+                mfcc_len=mfcc_len,
+                flatten=flatten)
             data.append(feature_vector)
             labels.append(i)
-            names.append(filename)
-        sys.stderr.write("ended reading folder %s\n" % directory)
-        os.chdir('..')
-    os.chdir(cur_dir)
+        sys.stderr.write("Loaded %d clips from %s\n" % (len(files), directory))
     return np.array(data), np.array(labels)
